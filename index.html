@@ -203,14 +203,26 @@
     .hdr-logo-cell {
       width: 15%;
       height: 16mm;
-      padding: 1.5px !important;
+      padding: 1px !important;
+      overflow: hidden;
+      vertical-align: middle;
     }
 
-    .hdr-logo-cell svg {
-      width: 95%;
-      height: 14.5mm;
+    .hdr-logo-wrap {
+      width: 100%;
+      height: 15.5mm;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .hdr-logo-wrap img {
+      width: 100%;
+      height: auto;
       display: block;
-      margin: 0 auto;
+      /* Crops the bottom text portion of the PNG so only the emblem fits cleanly */
+      margin-top: -0.5mm;
     }
 
     .hdr-company-cell {
@@ -556,111 +568,11 @@
   </main>
 
   <script>
-    // Exact SVG trace of Berhanena Selam Printing Enterprise Logo (Book + 7 Rays + Dove)
-    const COMPANY_LOGO_SVG = `
-      <svg viewBox="120 10 740 640" xmlns="http://www.w3.org/2000/svg">
-        <!-- 1. Main tilted book page -->
-        <path fill="#036585" d="
-          M 392,28
-          C 430,24 488,38 540,68
-          C 575,88 596,120 598,165
-          C 600,205 622,248 658,295
-          C 685,330 712,365 712,408
-          C 712,455 688,498 646,530
-          C 605,562 558,588 530,620
-          C 522,608 514,595 504,582
-          C 458,532 405,482 342,435
-          C 302,405 272,380 258,365
-          C 250,356 254,342 264,320
-          C 305,225 348,128 392,28 Z
-        "/>
-
-        <!-- 2. Left spine bar connected to top bottom-band -->
-        <path fill="#036585" d="
-          M 282,78
-          C 305,76 330,82 345,90
-          C 350,98 348,118 340,126
-          C 332,130 322,128 315,134
-          C 282,215 245,300 208,378
-          C 204,388 210,398 225,405
-          C 265,418 315,432 365,458
-          C 425,490 478,535 530,605
-          L 512,605
-          C 462,550 405,508 342,478
-          C 290,452 238,438 190,435
-          C 155,432 140,415 148,388
-          C 188,285 235,182 282,78 Z
-        "/>
-
-        <!-- 3. Middle bottom page band -->
-        <path fill="#036585" d="
-          M 192,486
-          C 205,474 228,476 248,482
-          C 305,498 368,522 425,555
-          C 460,576 485,598 502,616
-          L 482,612
-          C 445,588 398,565 345,546
-          C 295,528 245,516 206,512
-          C 186,510 182,496 192,486 Z
-        "/>
-
-        <!-- 4. Bottom-most page band -->
-        <path fill="#036585" d="
-          M 216,566
-          C 228,554 250,556 272,560
-          C 322,570 375,585 420,605
-          L 438,618
-          C 385,608 325,598 262,592
-          C 230,589 210,582 216,566 Z
-        "/>
-
-        <!-- 5. Seven white rays on main page -->
-        <g stroke="#ffffff" stroke-linecap="round" fill="none">
-          <line x1="555" y1="275" x2="588" y2="305" stroke-width="11"/>
-          <line x1="620" y1="250" x2="628" y2="268" stroke-width="7"/>
-          <line x1="502" y1="320" x2="555" y2="352" stroke-width="14"/>
-          <line x1="472" y1="375" x2="522" y2="385" stroke-width="11"/>
-          <line x1="462" y1="445" x2="508" y2="444" stroke-width="11"/>
-          <line x1="488" y1="510" x2="532" y2="494" stroke-width="12"/>
-          <line x1="524" y1="560" x2="548" y2="535" stroke-width="11"/>
-        </g>
-
-        <!-- 6. Dove outer head/chest/tail line -->
-        <path fill="#036585" d="
-          M 695,240
-          C 720,210 765,208 822,232
-          C 828,235 826,243 818,247
-          C 798,253 785,260 782,274
-          C 792,310 806,355 798,410
-          C 790,458 754,486 694,502
-          C 668,508 648,518 635,530
-          C 642,512 662,496 690,486
-          C 742,468 772,438 782,398
-          C 790,360 778,310 765,272
-          C 762,252 778,240 802,235
-          C 772,224 735,224 705,244
-          Z
-        "/>
-
-        <!-- 7. Dove eye -->
-        <circle cx="742" cy="232" r="11" fill="#036585"/>
-
-        <!-- 8. Dove inner wing curve -->
-        <path fill="none" stroke="#036585" stroke-width="16" stroke-linecap="round" d="
-          M 748,355
-          C 760,395 752,435 720,462
-          C 700,478 675,490 660,495
-        "/>
-
-        <!-- 9. Dove bottom tail crescent -->
-        <path fill="#036585" d="
-          M 552,612
-          C 565,588 588,568 618,552
-          C 622,550 625,554 622,560
-          C 612,582 592,605 565,625
-          C 558,628 550,620 552,612 Z
-        "/>
-      </svg>
+    // PNG Logo in the left header cell (save your image as logo.png beside index.html)
+    const COMPANY_LOGO_HTML = `
+      <div class="hdr-logo-wrap">
+        <img src="logo.png" alt="Berhanena Selam Printing Enterprise Logo">
+      </div>
     `;
 
     // Load saved metadata from localStorage
@@ -764,7 +676,7 @@
           <table class="official-header">
             <tr>
               <td class="hdr-logo-cell">
-                ${COMPANY_LOGO_SVG}
+                ${COMPANY_LOGO_HTML}
               </td>
               <td class="hdr-company-cell">
                 <div class="company-en-top">Company Name</div>

@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>የቁጥር ህትመት መተንተኛ ፎርም | </title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- html2pdf.js for one-click PDF download -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
@@ -19,14 +18,15 @@
       --border: #d0d7de;
       --text: #1f2328;
       --muted: #59636e;
-      --font-main: 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
+      --font-am: 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
+      --font-en: 'Roboto', Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: var(--font-main);
+      font-family: var(--font-am);
       background: var(--bg);
       color: var(--text);
       display: flex;
@@ -38,7 +38,7 @@
       width: 340px;
       background: var(--panel-bg);
       border-right: 1px solid var(--border);
-      padding: 20px;
+      padding: 18px 20px;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -48,35 +48,35 @@
     }
 
     .sidebar h1 {
-      font-size: 16pt;
+      font-size: 15pt;
       margin: 0 0 4px 0;
       color: var(--primary);
     }
 
     .sidebar .subtitle {
-      font-size: 10pt;
+      font-size: 9.5pt;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: 10pt;
+      font-size: 9.5pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
-      margin: 16px 0 8px 0;
+      margin: 14px 0 8px 0;
       border-bottom: 1px solid var(--border);
       padding-bottom: 4px;
     }
 
     .form-group {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .form-group label {
       display: block;
-      font-size: 10pt;
+      font-size: 9.5pt;
       font-weight: 600;
       margin-bottom: 3px;
     }
@@ -84,9 +84,9 @@
     .form-group input,
     .form-group select {
       width: 100%;
-      padding: 8px 10px;
-      font-size: 11pt;
-      font-family: var(--font-main);
+      padding: 7px 9px;
+      font-size: 10.5pt;
+      font-family: var(--font-am);
       border: 1px solid var(--border);
       border-radius: 5px;
       background: #fff;
@@ -108,27 +108,27 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 10pt;
+      font-size: 9.5pt;
       font-weight: 600;
-      margin: 8px 0;
+      margin: 7px 0;
       cursor: pointer;
     }
 
     .checkbox-group input {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
 
     .btn {
       width: 100%;
-      padding: 10px 14px;
-      font-size: 11pt;
-      font-family: var(--font-main);
+      padding: 9px 12px;
+      font-size: 10.5pt;
+      font-family: var(--font-am);
       font-weight: 700;
       border: none;
       border-radius: 6px;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 7px;
       transition: background 0.15s;
     }
 
@@ -143,15 +143,14 @@
     }
     .btn-outline:hover { background: #f3f4f6; }
 
-    /* Stats Box */
     .stats-box {
       background: #f6f8fa;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 9.5pt;
-      line-height: 1.6;
-      margin-top: 12px;
+      padding: 9px 11px;
+      font-size: 9pt;
+      line-height: 1.55;
+      margin-top: 10px;
     }
 
     .stats-box strong { color: var(--primary); }
@@ -159,7 +158,7 @@
     /* ---------------- PREVIEW AREA ---------------- */
     .preview-area {
       flex: 1;
-      padding: 24px;
+      padding: 20px;
       overflow-x: auto;
       display: flex;
       flex-direction: column;
@@ -170,10 +169,10 @@
     .page {
       width: 210mm;
       height: 297mm;
-      padding: 9mm 11mm;
+      padding: 8mm 10mm 7mm 10mm;
       background: #fff;
       box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       position: relative;
       page-break-after: always;
       overflow: hidden;
@@ -184,33 +183,140 @@
       page-break-after: auto;
     }
 
-    /* Top Header Box */
-    .header-box {
+    /* Official 2-Row Header Table */
+    .official-header {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 3mm;
+      table-layout: fixed;
+      margin-bottom: 2.5mm;
     }
 
-    .header-box td {
-      border: 1px solid #000;
-      padding: 3px 6px;
-      font-size: 11pt;
+    .official-header td {
+      border: 1.5px solid #000;
+      padding: 2px 5px;
+      text-align: center;
+      vertical-align: middle;
+      color: #000;
+    }
+
+    /* Row 1: Logo | Company Name | Document No */
+    .hdr-logo-cell {
+      width: 15%;
+      height: 16mm;
+      padding: 2px !important;
+    }
+
+    .hdr-logo-cell svg {
+      width: 100%;
+      max-height: 14.5mm;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hdr-company-cell {
+      width: 53%;
+      height: 16mm;
+      line-height: 1.15;
+    }
+
+    .company-en-top {
+      font-family: var(--font-en);
+      font-size: 10.5pt;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .company-am {
+      font-family: var(--font-am);
+      font-size: 11.5pt;
+      font-weight: 800;
+      margin: 1px 0;
+    }
+
+    .company-en-bottom {
+      font-family: var(--font-en);
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hdr-docno-cell {
+      width: 32%;
+      height: 16mm;
+      font-family: var(--font-en);
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-align: left !important;
+      padding-left: 8px !important;
+      white-space: nowrap;
+    }
+
+    /* Row 2: Title | Form Title | Revision + Page */
+    .hdr-title-label {
+      font-family: var(--font-en);
+      font-size: 11.5pt;
+      font-weight: 700;
+      height: 16mm;
+    }
+
+    .hdr-form-title {
+      font-family: var(--font-am);
+      font-size: 12.5pt;
+      font-weight: 800;
+      line-height: 1.3;
+      height: 16mm;
+    }
+
+    .hdr-sub-split {
+      width: 32%;
+      padding: 0 !important;
+      height: 16mm;
+    }
+
+    .hdr-sub-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .hdr-sub-table td {
+      border: none;
+      padding: 2px 4px;
+      height: 16mm;
+    }
+
+    .hdr-sub-table td:first-child {
+      border-right: 1.5px solid #000;
+      width: 42%;
+      font-family: var(--font-en);
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hdr-sub-table td:last-child {
+      width: 58%;
+      font-family: var(--font-en);
+      font-size: 10pt;
       font-weight: 700;
     }
 
+    /* Date Line below header */
     .date-line {
       text-align: right;
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 700;
-      margin-bottom: 3mm;
-      padding-right: 8mm;
+      margin-bottom: 2.5mm;
+      padding-right: 12mm;
     }
 
+    /* Meta fields */
     .meta-fields {
-      margin-bottom: 3mm;
-      font-size: 11pt;
+      margin-bottom: 2.2mm;
+      font-size: 10.5pt;
       font-weight: 600;
-      line-height: 1.85;
+      line-height: 1.75;
     }
 
     .meta-row {
@@ -219,7 +325,7 @@
     }
 
     .meta-label {
-      min-width: 32mm;
+      min-width: 31mm;
     }
 
     .meta-line {
@@ -227,14 +333,14 @@
       max-width: 105mm;
       border-bottom: 1px solid #000;
       padding-left: 6px;
-      min-height: 18px;
+      min-height: 17px;
     }
 
     .range-line {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 3mm;
-      font-size: 11pt;
+      margin-bottom: 2.2mm;
+      font-size: 10.5pt;
       font-weight: 700;
     }
 
@@ -251,7 +357,7 @@
       text-align: center;
     }
 
-    /* Main Table */
+    /* Main Data Table */
     table.data-table {
       width: 100%;
       border-collapse: collapse;
@@ -261,17 +367,17 @@
     table.data-table th,
     table.data-table td {
       border: 1px solid #000;
-      padding: 2px 4px;
+      padding: 1.5px 4px;
       font-size: 12pt;
       text-align: center;
-      height: 7.6mm;
+      height: 7.4mm;
       overflow: hidden;
       white-space: nowrap;
     }
 
     table.data-table th {
       font-weight: 700;
-      height: 8.5mm;
+      height: 8.2mm;
     }
 
     .col-seq { width: 7.5%; }
@@ -284,10 +390,10 @@
 
     .footer-note {
       position: absolute;
-      bottom: 7mm;
-      left: 11mm;
-      right: 11mm;
-      font-size: 11pt;
+      bottom: 6mm;
+      left: 10mm;
+      right: 10mm;
+      font-size: 10.5pt;
       font-weight: 700;
     }
 
@@ -309,7 +415,6 @@
       }
     }
 
-    /* Responsive for smaller screens */
     @media (max-width: 900px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; height: auto; position: static; }
@@ -322,7 +427,7 @@
   <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar">
     <h1>የቁጥር ህትመት መተንተኛ</h1>
-    <div class="subtitle">A4 • 12pt Print / PDF Generator</div>
+    <div class="subtitle">BSOF-679 • A4 • 12pt PDF Generator</div>
 
     <div class="section-title">Primary Number Range</div>
 
@@ -337,14 +442,27 @@
     </div>
 
     <div class="form-group">
-      <label>የጊዜ ልዩነት / Interval Quantity</label>
+      <label>የብዛት ልዩነት / Interval Quantity</label>
       <input type="number" id="intervalNum" value="20000" step="1" min="1">
     </div>
 
-    <div class="section-title">Form Metadata (አርዕስት)</div>
+    <div class="section-title">Header & Document Info</div>
+
+    <div class="row-2">
+      <div class="form-group">
+        <label>DOCUMENT No.</label>
+        <input type="text" id="docNoHeader" value="BSOF-679">
+      </div>
+      <div class="form-group">
+        <label>Revision No.</label>
+        <input type="text" id="revNoInput" value="00">
+      </div>
+    </div>
+
+    <div class="section-title">Form Fields (አርዕስት)</div>
 
     <div class="form-group">
-      <label>አባሪው ድርጅት</label>
+      <label>አሰሪው ድርጅት</label>
       <input type="text" id="orgInput" placeholder="Leave blank for handwriting">
     </div>
 
@@ -359,19 +477,14 @@
         <input type="text" id="qtyInput" placeholder="e.g. 1">
       </div>
       <div class="form-group">
-        <label>No.</label>
-        <input type="text" id="docNoInput" value="00">
+        <label>የተጀመረበት ቀን</label>
+        <input type="text" id="dateInput" placeholder="  /   /20  ዓ.ም.">
       </div>
     </div>
 
     <div class="form-group">
       <label>ያስጀመረው ኃላፊ</label>
       <input type="text" id="initInput" placeholder="Leave blank for handwriting">
-    </div>
-
-    <div class="form-group">
-      <label>የተጀመረበት ቀን ( / /20 ዓ.ም.)</label>
-      <input type="text" id="dateInput" placeholder="  /   /20  ዓ.ም.">
     </div>
 
     <div class="section-title">Table & PDF Options</div>
@@ -443,13 +556,50 @@
   </main>
 
   <script>
-    // Load saved metadata from localStorage if available
-    const metaIds = ['orgInput', 'workInput', 'qtyInput', 'docNoInput', 'initInput', 'dateInput'];
+    // Berhanena Selam Printing Enterprise Logo (Book + Dove + Rays) SVG
+    const COMPANY_LOGO_SVG = `
+      <svg viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bottom curved page layers (book base) -->
+        <path d="M18 92 C32 84, 46 82, 60 86 L76 96 C60 94, 42 96, 24 102 C20 100, 18 96, 18 92 Z" fill="#096586"/>
+        <path d="M14 78 C26 66, 42 56, 56 52 L84 95 C64 86, 42 88, 22 94 C17 90, 14 84, 14 78 Z" fill="#096586"/>
+        
+        <!-- Left book spine/back cover -->
+        <path d="M44 16 L30 60 C28 66, 32 70, 38 68 L84 94 C76 80, 70 62, 72 46 L60 20 C56 14, 48 12, 44 16 Z" fill="#096586"/>
+        
+        <!-- Main tilted front page -->
+        <path d="M54 10 C54 10, 66 6, 80 8 C92 10, 102 18, 106 30 C110 42, 112 56, 108 72 C104 84, 96 94, 86 104 C82 88, 74 72, 62 58 C50 44, 38 30, 38 22 C38 16, 46 12, 54 10 Z" fill="#096586"/>
+
+        <!-- White rays emanating from page center -->
+        <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round">
+          <line x1="82" y1="76" x2="52" y2="50"/>
+          <line x1="86" y1="72" x2="60" y2="40"/>
+          <line x1="90" y1="68" x2="72" y2="34"/>
+          <line x1="94" y1="65" x2="84" y2="34"/>
+          <line x1="97" y1="64" x2="95" y2="38"/>
+          <line x1="82" y1="82" x2="54" y2="64"/>
+          <line x1="82" y1="88" x2="60" y2="76"/>
+          <line x1="84" y1="94" x2="68" y2="86"/>
+        </g>
+
+        <!-- Dove silhouette on right -->
+        <path d="M118 34 C130 34, 140 42, 138 48 C136 50, 132 49, 130 50 C134 60, 136 74, 126 88 C118 98, 108 106, 92 112 C104 104, 116 94, 120 82 C124 70, 120 58, 114 50 C116 44, 114 36, 118 34 Z" fill="#ffffff" stroke="#096586" stroke-width="2.5" stroke-linejoin="round"/>
+        
+        <!-- Dove eye -->
+        <circle cx="128" cy="43" r="1.8" fill="#096586"/>
+        
+        <!-- Dove inner wing/body curve -->
+        <path d="M128 66 C130 76, 122 88, 108 98" fill="none" stroke="#096586" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // Load saved metadata from localStorage
+    const metaIds = ['docNoHeader', 'revNoInput', 'orgInput', 'workInput', 'qtyInput', 'initInput', 'dateInput'];
     metaIds.forEach(id => {
-      const saved = localStorage.getItem('numform_' + id);
+      const saved = localStorage.getItem('numform_v3_' + id);
       if (saved !== null) document.getElementById(id).value = saved;
       document.getElementById(id).addEventListener('input', (e) => {
-        localStorage.setItem('numform_' + id, e.target.value);
+        localStorage.setItem('numform_v3_' + id, e.target.value);
+        generatePages();
       });
     });
 
@@ -472,18 +622,19 @@
       const autoMseq = document.getElementById('autoMseq').checked;
 
       if (isNaN(start) || isNaN(end) || isNaN(interval) || interval <= 0 || start > end) {
-        alert('እባክዎ ትክክለኛ መነሻ ቁጥር፣ መድረሻ ቁጥር እና የጊዜ ልዩነት ያስገቡ።');
+        document.getElementById('statsBox').textContent = '⚠ እባክዎ ትክክለኛ መነሻ፣ መድረሻ እና የጊዜ ልዩነት ያስገቡ።';
         return;
       }
 
+      const docNoHeader = document.getElementById('docNoHeader').value || 'BSOF-679';
+      const revNo = document.getElementById('revNoInput').value || '00';
       const org = document.getElementById('orgInput').value;
       const work = document.getElementById('workInput').value;
       const qty = document.getElementById('qtyInput').value;
-      const docNo = document.getElementById('docNoInput').value || '00';
       const init = document.getElementById('initInput').value;
       const dateStr = document.getElementById('dateInput').value;
 
-      // Build range rows
+      // Build rows
       const rows = [];
       let curStart = start;
       let seq = 1;
@@ -503,7 +654,6 @@
         curStart += interval;
       }
 
-      // Pagination
       const basePages = Math.ceil(rows.length / rowsPerPage);
       const totalPages = basePages * copies;
       const container = document.getElementById('pagesContainer');
@@ -535,20 +685,43 @@
           `;
         });
 
-        // Empty grid lines to fill the rest of the page cleanly
         for (let i = pageRows.length; i < rowsPerPage; i++) {
           rowsHtml += `<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
         }
 
-        const copyBadge = copies > 1 ? ` (ቅጂ ${copyIndex}/${copies})` : '';
-
         pageDiv.innerHTML = `
-          <table class="header-box">
+          <table class="official-header">
             <tr>
-              <td style="width:11%;">Title</td>
-              <td style="width:54%; text-align:center;">የቁጥር ህትመት መተንተኛ ፎርሙ</td>
-              <td style="width:14%;">No. ${docNo}</td>
-              <td style="width:21%;">Page ${logicalPageIndex + 1} of ${basePages}${copyBadge}</td>
+              <td class="hdr-logo-cell">
+                ${COMPANY_LOGO_SVG}
+              </td>
+              <td class="hdr-company-cell">
+                <div class="company-en-top">Company Name</div>
+                <div class="company-am">ብርሃንና ሰላም ማተሚያ ድርጅት</div>
+                <div class="company-en-bottom">BERHANENA SELAM PRINTING ENTERPRISE</div>
+              </td>
+              <td class="hdr-docno-cell">
+                DOCUMENT No. ${docNoHeader}
+              </td>
+            </tr>
+            <tr>
+              <td class="hdr-title-label">Title</td>
+              <td class="hdr-form-title">
+                በሚሰጠው ህትመት<br>
+                የቁጥር ህትመት መተንተኛ ፎርም
+              </td>
+              <td class="hdr-sub-split">
+                <table class="hdr-sub-table">
+                  <tr>
+                    <td>
+                      Revision<br>No. ${revNo}
+                    </td>
+                    <td>
+                      Page ${logicalPageIndex + 1} of ${basePages}${copies > 1 ? `<br><span style="font-size:8pt;">(ቅጂ ${copyIndex}/${copies})</span>` : ''}
+                    </td>
+                  </tr>
+                </table>
+              </td>
             </tr>
           </table>
 
@@ -558,7 +731,7 @@
 
           <div class="meta-fields">
             <div class="meta-row">
-              <span class="meta-label">አባሪው ድርጅት</span>
+              <span class="meta-label">አሰሪው ድርጅት</span>
               <span class="meta-line">${org}</span>
             </div>
             <div class="meta-row">
@@ -611,7 +784,6 @@
         container.appendChild(pageDiv);
       }
 
-      // Update stats
       const lastRow = rows[rows.length - 1];
       document.getElementById('statsBox').innerHTML = `
         <strong>Total Rows:</strong> ${rows.length}<br>
@@ -621,15 +793,12 @@
       `;
     }
 
-    // One-click PDF export using html2pdf.js
     function downloadPDF() {
       const element = document.getElementById('pagesContainer');
-      if (!element.children.length) {
-        generatePages();
-      }
+      if (!element.children.length) generatePages();
       const opt = {
         margin: 0,
-        filename: `number-pattern-${document.getElementById('startNum').value}-${document.getElementById('endNum').value}.pdf`,
+        filename: `BSOF-679-${document.getElementById('startNum').value}-${document.getElementById('endNum').value}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
@@ -638,13 +807,11 @@
       html2pdf().set(opt).from(element).save();
     }
 
-    // Live regeneration when key numeric inputs change
     ['startNum', 'endNum', 'intervalNum', 'rowsPerPage', 'formatStyle', 'copiesInput', 'capEnd', 'autoSeq', 'autoMseq']
       .forEach(id => {
         document.getElementById(id).addEventListener('change', generatePages);
       });
 
-    // Initial render on load
     window.onload = generatePages;
   </script>
 </body>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የቁጥር ህትመት መተንተኛ ፎርም | </title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- html2pdf.js for one-click PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --success: #188038;
+      --success-hover: #11632b;
+      --bg: #eef1f5;
+      --panel-bg: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --font-main: 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ---------------- SIDEBAR CONTROLS ---------------- */
+    .sidebar {
+      width: 340px;
+      background: var(--panel-bg);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .sidebar h1 {
+      font-size: 16pt;
+      margin: 0 0 4px 0;
+      color: var(--primary);
+    }
+
+    .sidebar .subtitle {
+      font-size: 10pt;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin: 16px 0 8px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 10pt;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 11pt;
+      font-family: var(--font-main);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10pt;
+      font-weight: 600;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .checkbox-group input {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 11pt;
+      font-family: var(--font-main);
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: var(--success-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f3f4f6; }
+
+    /* Stats Box */
+    .stats-box {
+      background: #f6f8fa;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 9.5pt;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    .stats-box strong { color: var(--primary); }
+
+    /* ---------------- PREVIEW AREA ---------------- */
+    .preview-area {
+      flex: 1;
+      padding: 24px;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ---------------- A4 PAGE FORM LAYOUT ---------------- */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 9mm 11mm;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      margin-bottom: 24px;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+      color: #000;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Top Header Box */
+    .header-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 3mm;
+    }
+
+    .header-box td {
+      border: 1px solid #000;
+      padding: 3px 6px;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .date-line {
+      text-align: right;
+      font-size: 11pt;
+      font-weight: 700;
+      margin-bottom: 3mm;
+      padding-right: 8mm;
+    }
+
+    .meta-fields {
+      margin-bottom: 3mm;
+      font-size: 11pt;
+      font-weight: 600;
+      line-height: 1.85;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .meta-label {
+      min-width: 32mm;
+    }
+
+    .meta-line {
+      flex: 1;
+      max-width: 105mm;
+      border-bottom: 1px solid #000;
+      padding-left: 6px;
+      min-height: 18px;
+    }
+
+    .range-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3mm;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .range-item {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .range-val {
+      display: inline-block;
+      min-width: 42mm;
+      border-bottom: 1px solid #000;
+      text-align: center;
+    }
+
+    /* Main Table */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #000;
+      padding: 2px 4px;
+      font-size: 12pt;
+      text-align: center;
+      height: 7.6mm;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    table.data-table th {
+      font-weight: 700;
+      height: 8.5mm;
+    }
+
+    .col-seq { width: 7.5%; }
+    .col-mseq { width: 8.5%; }
+    .col-start { width: 18%; }
+    .col-end { width: 18%; }
+    .col-sdate { width: 13.5%; }
+    .col-edate { width: 13.5%; }
+    .col-name { width: 21%; }
+
+    .footer-note {
+      position: absolute;
+      bottom: 7mm;
+      left: 11mm;
+      right: 11mm;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    /* ---------------- PRINT RULES ---------------- */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .sidebar { display: none !important; }
+      .preview-area { padding: 0; overflow: visible; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    /* Responsive for smaller screens */
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .preview-area { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <h1>የቁጥር ህትመት መተንተኛ</h1>
+    <div class="subtitle">A4 • 12pt Print / PDF Generator</div>
+
+    <div class="section-title">Primary Number Range</div>
+
+    <div class="form-group">
+      <label>መነሻ ቁጥር ከ (Starting Number)</label>
+      <input type="number" id="startNum" value="4350001" step="1">
+    </div>
+
+    <div class="form-group">
+      <label>መድረሻ ቁጥር እስከ (Ending Number)</label>
+      <input type="number" id="endNum" value="5150000" step="1">
+    </div>
+
+    <div class="form-group">
+      <label>የጊዜ ልዩነት / Interval Quantity</label>
+      <input type="number" id="intervalNum" value="20000" step="1" min="1">
+    </div>
+
+    <div class="section-title">Form Metadata (አርዕስት)</div>
+
+    <div class="form-group">
+      <label>አባሪው ድርጅት</label>
+      <input type="text" id="orgInput" placeholder="Leave blank for handwriting">
+    </div>
+
+    <div class="form-group">
+      <label>የሰራው ዓይነት</label>
+      <input type="text" id="workInput" placeholder="Leave blank for handwriting">
+    </div>
+
+    <div class="row-2">
+      <div class="form-group">
+        <label>የህትመት ብዛት</label>
+        <input type="text" id="qtyInput" placeholder="e.g. 1">
+      </div>
+      <div class="form-group">
+        <label>No.</label>
+        <input type="text" id="docNoInput" value="00">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>ያስጀመረው ኃላፊ</label>
+      <input type="text" id="initInput" placeholder="Leave blank for handwriting">
+    </div>
+
+    <div class="form-group">
+      <label>የተጀመረበት ቀን ( / /20 ዓ.ም.)</label>
+      <input type="text" id="dateInput" placeholder="  /   /20  ዓ.ም.">
+    </div>
+
+    <div class="section-title">Table & PDF Options</div>
+
+    <div class="row-2">
+      <div class="form-group">
+        <label>Rows per A4 Page</label>
+        <select id="rowsPerPage">
+          <option value="20">20 rows</option>
+          <option value="22" selected>22 rows (Default)</option>
+          <option value="24">24 rows (Max)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Number Format</label>
+        <select id="formatStyle">
+          <option value="plain" selected>4350001 (Plain)</option>
+          <option value="comma">4,350,001 (Comma)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="form-group">
+        <label>Print Copies (ቅጂ)</label>
+        <input type="number" id="copiesInput" value="1" min="1" max="10">
+      </div>
+      <div class="form-group">
+        <label>Final Row Overflow</label>
+        <select id="capEnd">
+          <option value="false" selected>Keep full interval</option>
+          <option value="true">Cap at End Number</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="checkbox-group">
+      <input type="checkbox" id="autoSeq" checked>
+      Auto-number ተ.ቁ. (1, 2, 3...)
+    </label>
+
+    <label class="checkbox-group">
+      <input type="checkbox" id="autoMseq">
+      Auto-number ማ.ቁ. (1, 2, 3...)
+    </label>
+
+    <div class="section-title">Actions</div>
+
+    <button class="btn btn-primary" onclick="generatePages()">
+      ▶ Press Start to Generate (ቀጥር)
+    </button>
+
+    <button class="btn btn-success" onclick="downloadPDF()">
+      ⬇ Download A4 PDF
+    </button>
+
+    <button class="btn btn-outline" onclick="window.print()">
+      🖨 Print / Save as PDF (Vector)
+    </button>
+
+    <div class="stats-box" id="statsBox">
+      Ready to generate...
+    </div>
+  </aside>
+
+  <!-- ================= PREVIEW AREA ================= -->
+  <main class="preview-area" id="previewArea">
+    <div id="pagesContainer"></div>
+  </main>
+
+  <script>
+    // Load saved metadata from localStorage if available
+    const metaIds = ['orgInput', 'workInput', 'qtyInput', 'docNoInput', 'initInput', 'dateInput'];
+    metaIds.forEach(id => {
+      const saved = localStorage.getItem('numform_' + id);
+      if (saved !== null) document.getElementById(id).value = saved;
+      document.getElementById(id).addEventListener('input', (e) => {
+        localStorage.setItem('numform_' + id, e.target.value);
+      });
+    });
+
+    function formatNumber(num) {
+      const style = document.getElementById('formatStyle').value;
+      if (style === 'comma') {
+        return num.toLocaleString('en-US');
+      }
+      return String(num);
+    }
+
+    function generatePages() {
+      const start = parseInt(document.getElementById('startNum').value, 10);
+      const end = parseInt(document.getElementById('endNum').value, 10);
+      const interval = parseInt(document.getElementById('intervalNum').value, 10);
+      const rowsPerPage = parseInt(document.getElementById('rowsPerPage').value, 10) || 22;
+      const copies = Math.max(1, parseInt(document.getElementById('copiesInput').value, 10) || 1);
+      const capEnd = document.getElementById('capEnd').value === 'true';
+      const autoSeq = document.getElementById('autoSeq').checked;
+      const autoMseq = document.getElementById('autoMseq').checked;
+
+      if (isNaN(start) || isNaN(end) || isNaN(interval) || interval <= 0 || start > end) {
+        alert('እባክዎ ትክክለኛ መነሻ ቁጥር፣ መድረሻ ቁጥር እና የጊዜ ልዩነት ያስገቡ።');
+        return;
+      }
+
+      const org = document.getElementById('orgInput').value;
+      const work = document.getElementById('workInput').value;
+      const qty = document.getElementById('qtyInput').value;
+      const docNo = document.getElementById('docNoInput').value || '00';
+      const init = document.getElementById('initInput').value;
+      const dateStr = document.getElementById('dateInput').value;
+
+      // Build range rows
+      const rows = [];
+      let curStart = start;
+      let seq = 1;
+
+      while (curStart <= end) {
+        let curEnd = curStart + interval - 1;
+        if (capEnd && curEnd > end) {
+          curEnd = end;
+        }
+        rows.push({
+          seq: seq,
+          mseq: seq,
+          start: curStart,
+          end: curEnd
+        });
+        seq++;
+        curStart += interval;
+      }
+
+      // Pagination
+      const basePages = Math.ceil(rows.length / rowsPerPage);
+      const totalPages = basePages * copies;
+      const container = document.getElementById('pagesContainer');
+      container.innerHTML = '';
+
+      for (let p = 0; p < totalPages; p++) {
+        const logicalPageIndex = p % basePages;
+        const copyIndex = Math.floor(p / basePages) + 1;
+        const pageRows = rows.slice(
+          logicalPageIndex * rowsPerPage,
+          (logicalPageIndex + 1) * rowsPerPage
+        );
+
+        const pageDiv = document.createElement('div');
+        pageDiv.className = 'page';
+
+        let rowsHtml = '';
+        pageRows.forEach(r => {
+          rowsHtml += `
+            <tr>
+              <td>${autoSeq ? r.seq : ''}</td>
+              <td>${autoMseq ? r.mseq : ''}</td>
+              <td>${formatNumber(r.start)}</td>
+              <td>${formatNumber(r.end)}</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          `;
+        });
+
+        // Empty grid lines to fill the rest of the page cleanly
+        for (let i = pageRows.length; i < rowsPerPage; i++) {
+          rowsHtml += `<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+
+        const copyBadge = copies > 1 ? ` (ቅጂ ${copyIndex}/${copies})` : '';
+
+        pageDiv.innerHTML = `
+          <table class="header-box">
+            <tr>
+              <td style="width:11%;">Title</td>
+              <td style="width:54%; text-align:center;">የቁጥር ህትመት መተንተኛ ፎርሙ</td>
+              <td style="width:14%;">No. ${docNo}</td>
+              <td style="width:21%;">Page ${logicalPageIndex + 1} of ${basePages}${copyBadge}</td>
+            </tr>
+          </table>
+
+          <div class="date-line">
+            የተጀመረበት ቀን &nbsp;&nbsp; ${dateStr || '&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/20&nbsp;&nbsp;&nbsp;&nbsp;ዓ.ም.'}
+          </div>
+
+          <div class="meta-fields">
+            <div class="meta-row">
+              <span class="meta-label">አባሪው ድርጅት</span>
+              <span class="meta-line">${org}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">የሰራው ዓይነት</span>
+              <span class="meta-line">${work}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">የህትመት ብዛት</span>
+              <span class="meta-line">${qty}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">ያስጀመረው ኃላፊ</span>
+              <span class="meta-line">${init}</span>
+            </div>
+          </div>
+
+          <div class="range-line">
+            <div class="range-item">
+              <span>መነሻ ቁጥር ከ</span>
+              <span class="range-val">${formatNumber(start)}</span>
+            </div>
+            <div class="range-item">
+              <span>መድረሻ ቁጥር እስከ</span>
+              <span class="range-val">${formatNumber(end)}</span>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-seq">ተ.ቁ.</th>
+                <th class="col-mseq">ማ.ቁ.</th>
+                <th class="col-start">መነሻ ቁጥር</th>
+                <th class="col-end">መድረሻ ቁጥር</th>
+                <th class="col-sdate">የተጀመረበት ቀን</th>
+                <th class="col-edate">ያለቀበት ቀን</th>
+                <th class="col-name">የአታሚው ስም</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div class="footer-note">
+            ማሳሰቢያ፡- ደንበኛው ካቀረበው የቁጥር ደብዳቤ ጋር ተመሳክሮ ይሰራ።
+          </div>
+        `;
+
+        container.appendChild(pageDiv);
+      }
+
+      // Update stats
+      const lastRow = rows[rows.length - 1];
+      document.getElementById('statsBox').innerHTML = `
+        <strong>Total Rows:</strong> ${rows.length}<br>
+        <strong>Total Pages:</strong> ${basePages} ${copies > 1 ? `(× ${copies} copies = ${totalPages})` : ''}<br>
+        <strong>First Range:</strong> ${formatNumber(rows[0].start)} – ${formatNumber(rows[0].end)}<br>
+        <strong>Last Range:</strong> ${formatNumber(lastRow.start)} – ${formatNumber(lastRow.end)}
+      `;
+    }
+
+    // One-click PDF export using html2pdf.js
+    function downloadPDF() {
+      const element = document.getElementById('pagesContainer');
+      if (!element.children.length) {
+        generatePages();
+      }
+      const opt = {
+        margin: 0,
+        filename: `number-pattern-${document.getElementById('startNum').value}-${document.getElementById('endNum').value}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', '.page'] }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    // Live regeneration when key numeric inputs change
+    ['startNum', 'endNum', 'intervalNum', 'rowsPerPage', 'formatStyle', 'copiesInput', 'capEnd', 'autoSeq', 'autoMseq']
+      .forEach(id => {
+        document.getElementById(id).addEventListener('change', generatePages);
+      });
+
+    // Initial render on load
+    window.onload = generatePages;
+  </script>
+</body>
+</html>
